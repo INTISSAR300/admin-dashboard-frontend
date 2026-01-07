@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClothAdmin | Premium Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-shirt"></i>
+            <span>ClothAdmin</span>
+        </div>
+        <nav class="nav flex-column">
+            <a href="#" class="nav-link active"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+            <a href="#" class="nav-link"><i class="fas fa-box"></i> <span>Products</span></a>
+            <a href="#" class="nav-link"><i class="fas fa-shopping-cart"></i> <span>Orders</span></a>
+            <a href="#" class="nav-link"><i class="fas fa-users"></i> <span>Customers</span></a>
+            <a href="#" class="nav-link"><i class="fas fa-chart-line"></i> <span>Analytics</span></a>
+            <div class="mt-4 px-4 small text-muted text-uppercase system-label">System</div>
+            <a href="#" class="nav-link"><i class="fas fa-cog"></i> <span>Settings</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <button class="toggle-btn" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            <div class="flex-grow-1 d-flex justify-content-center">
+                <div class="search-bar position-relative d-none d-md-block">
+                    <i class="fas fa-search position-absolute" style="left:15px; top:50%; transform:translateY(-50%); color:#94a3b8"></i>
+                    <input type="text" placeholder="Search statistics...">
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <i class="far fa-bell fs-5 text-muted" style="cursor:pointer"></i>
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; cursor:pointer">JD</div>
+            </div>
+        </header>
+
+        <div class="p-4">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon bg-revenue"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> +12.5%</div>
+                        </div>
+                        <h3 class="stat-value">$45,231</h3>
+                        <p class="stat-label">Total Revenue</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon bg-orders"><i class="fas fa-shopping-bag"></i></div>
+                            <div class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> +8.2%</div>
+                        </div>
+                        <h3 class="stat-value">1,234</h3>
+                        <p class="stat-label">Total Orders</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon bg-customers"><i class="fas fa-users"></i></div>
+                            <div class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> +15.3%</div>
+                        </div>
+                        <h3 class="stat-value">3,456</h3>
+                        <p class="stat-label">Total Customers</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon bg-conversion"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-trend trend-down"><i class="fas fa-arrow-down"></i> -2.1%</div>
+                        </div>
+                        <h3 class="stat-value">3.24%</h3>
+                        <p class="stat-label">Conversion Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-lg-6">
+                    <div class="card p-4">
+                        <h5 class="list-header">Revenue Overview</h5>
+                        <div class="chart-box"><canvas id="revenueChart"></canvas></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card p-4">
+                        <h5 class="list-header">Orders by Month</h5>
+                        <div class="chart-box"><canvas id="ordersChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                 <div class="col-lg-6">
+                    <div class="card p-4 h-100">
+                        <h5 class="list-header">Top Selling Products</h5>
+                        
+                        <div class="data-row">
+                            <div><div class="fw-bold">Classic Cotton T-Shirt</div><small class="text-muted">456 sales</small></div>
+                            <div class="fw-bold">$13,680</div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">Slim Fit Jeans</div><small class="text-muted">389 sales</small></div>
+                            <div class="fw-bold">$23,340</div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">Leather Jacket</div><small class="text-muted">234 sales</small></div>
+                            <div class="fw-bold">$46,800</div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">Running Sneakers</div><small class="text-muted">198 sales</small></div>
+                            <div class="fw-bold">$15,840</div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">Summer Dress</div><small class="text-muted">167 sales</small></div>
+                            <div class="fw-bold">$11,690</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card p-4 h-100">
+                        <h5 class="list-header">Recent Orders</h5>
+                        
+                        <div class="data-row">
+                            <div><div class="fw-bold">#ORD-001</div><small class="text-muted">John Doe</small></div>
+                            <div class="text-end">
+                                <div class="fw-bold">$29.99</div>
+                                <span class="badge-soft badge-completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">#ORD-002</div><small class="text-muted">Jane Smith</small></div>
+                            <div class="text-end">
+                                <div class="fw-bold">$59.99</div>
+                                <span class="badge-soft badge-processing">Processing</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">#ORD-003</div><small class="text-muted">Mike Johnson</small></div>
+                            <div class="text-end">
+                                <div class="fw-bold">$199.99</div>
+                                <span class="badge-soft badge-shipped">Shipped</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">#ORD-004</div><small class="text-muted">Sarah Wilson</small></div>
+                            <div class="text-end">
+                                <div class="fw-bold">$69.99</div>
+                                <span class="badge-soft badge-completed">Completed</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div><div class="fw-bold">#ORD-005</div><small class="text-muted">Tom Brown</small></div>
+                            <div class="text-end">
+                                <div class="fw-bold">$79.99</div>
+                                <span class="badge-soft badge-processing">Processing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
